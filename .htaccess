@@ -1,0 +1,6 @@
+# Hostinger: kode di public_html, tapi yang dilayani hanya folder public/ (URL tanpa /public).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Jangan pernah melayani file dan folder di luar public/
+  RewriteRule ^(?!public/)(.*)$ public/$1 [L]
+</IfModule>

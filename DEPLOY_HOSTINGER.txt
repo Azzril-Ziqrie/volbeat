@@ -3,8 +3,8 @@
 =====================================================================
 
 Ringkas:
-  - Repo GitHub : https://github.com/YOUR-GITHUB-USER/volbeat  (PRIVATE)
-  - Branch      : laravel  (versi PHP native lama ada di branch main)
+  - Repo GitHub : https://github.com/Azzril-Ziqrie/volbeat  (PRIVATE)
+  - Branch      : main
   - Laravel 12, butuh PHP 8.2 atau lebih.
   - Database SAMA dengan versi lama. Migrasi Laravel hanya membuat tabel
     yang belum ada dan menambah kolom yang kurang; data tidak dihapus.
@@ -14,7 +14,7 @@ Ringkas:
  A. SEBELUM DEPLOY (di komputer)
 ---------------------------------------------------------------------
  1. git status   -> bersih
-    git push origin laravel
+    git push origin main
  2. Rahasia (password DB, PayPal, Kasera, SMTP) TIDAK ada di repo lagi.
     Semuanya di file .env yang di-upload manual ke server (bagian E).
     config/secrets.php versi lama tidak dipakai Laravel.
@@ -31,8 +31,8 @@ Ringkas:
  C. PASANG KODE DARI GITHUB
 ---------------------------------------------------------------------
  1. hPanel -> Websites -> Manage -> Advanced -> Git.
- 2. Repository : git@github.com:YOUR-GITHUB-USER/volbeat.git
-    Branch     : laravel
+ 2. Repository : git@github.com:Azzril-Ziqrie/volbeat.git
+    Branch     : main
     Install path: kosongkan (= public_html)
     Repo private -> deploy key (lihat bagian K).
  3. Create -> Deploy. public_html harus kosong sebelum deploy pertama.
@@ -74,7 +74,7 @@ Ringkas:
 
  Perubahan skema berikutnya: tambah file di database/migrations
  (php artisan make:migration ...), push, lalu jalankan migrate --force.
- Migrasi lama (folder migrations/ di branch main) sudah dibawa dan
+ Migrasi lama (2026_12_0x di database/migrations) sudah dibawa dan
  tidak dijalankan ulang (dicek di tabel schema_migrations).
 
 ---------------------------------------------------------------------
@@ -115,7 +115,7 @@ Ringkas:
 ---------------------------------------------------------------------
  K. HUBUNGKAN HOSTINGER KE GITHUB (DEPLOY KEY)
 ---------------------------------------------------------------------
- 1. hPanel -> Git -> Create a new repository, branch laravel,
+ 1. hPanel -> Git -> Create a new repository, branch main,
     install path kosong. Hostinger menampilkan SSH key -> salin.
  2. GitHub -> repo -> Settings -> Deploy keys -> Add deploy key
     (read-only). Tempel key.
