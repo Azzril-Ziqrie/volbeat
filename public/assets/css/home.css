@@ -347,4 +347,4 @@ body.home .navbar::after,body.home .navbar::before{display:none}
 }
 
 /* Footer: latar putih penuh supaya logo 3D yang tetap di belakang tidak menimpa tautan dan teks footer */
-body.home .site-footer{position:relative;z-index:1;background:#fff}
+body.home .site-footer{position:relative;z-index:1;background:transparent}

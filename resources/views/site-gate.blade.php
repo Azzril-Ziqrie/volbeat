@@ -1,5 +1,5 @@
 {{--
-  Halaman site gate: "Coming soon" dengan logo 3D berputar sebagai latar, form password di pojok kanan bawah.
+  Halaman site gate: animasi loading screen (tulisan Volbeat + garis) berulang terus, form password di pojok kanan bawah.
   Setelah password benar: pilih Storefront / Admin (tautan kecil di pojok kanan bawah).
   Dirender oleh App\Http\Middleware\SiteGate. Variabel: $siteLock (GetSiteLockSettings), $unlocked (bool), $lockError (bool).
 --}}
@@ -9,7 +9,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Volbeat — Coming soon</title>
+  <title>Volbeat</title>
   <link rel="icon" type="image/png" href="{{ asset(Brand::ICON) }}">
   <link rel="preload" href="{{ asset('assets/fonts/HelveticaNowText-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ asset('assets/css/fonts.css') }}">
@@ -21,17 +21,15 @@
       font: 13px/1.5 'Helvetica Now Text','Helvetica Neue',Helvetica,Arial,sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    #logoBg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-    #logoBg canvas { display: block; width: 100%; height: 100%; }
 
-    .soon {
-      position: fixed; left: 0; right: 0; bottom: clamp(88px, 17vh, 170px); z-index: 1;
-      text-align: center; pointer-events: none;
-    }
-    .soon h1 { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; text-indent: .32em; }
-    .caret { display: inline-block; width: 1px; height: 1.05em; margin-left: .22em; vertical-align: -.16em; background: currentColor; animation: blink 1.05s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-    .soon p { margin: 10px 0 0; font-size: 13px; color: #6b6b6b; }
+    .soon { position: fixed; inset: 0; z-index: 1; display: grid; place-items: center; pointer-events: none; }
+    .loop { display: grid; justify-items: center; gap: 22px; margin-top: -4vh; }
+    .loop-word { display: block; width: clamp(180px, 26vw, 320px); height: auto; clip-path: inset(0 100% 0 0); animation: lpWord 3.8s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .loop-line { position: relative; width: clamp(120px, 14vw, 180px); height: 1px; background: rgba(0, 0, 0, .12); overflow: hidden; }
+    .loop-line::after { content: ''; position: absolute; inset: 0; background: #111; transform: scaleX(0); transform-origin: left center; animation: lpLine 3.8s cubic-bezier(.65, 0, .35, 1) infinite; }
+    /* 0-30% tulisan terbuka kiri->kanan, garis terisi; 30-72% tahan; 72-92% menutup ke kanan & garis habis; lalu ulang */
+    @keyframes lpWord { 0% { clip-path: inset(0 100% 0 0); } 30%, 72% { clip-path: inset(0 0 0 0); } 92%, 100% { clip-path: inset(0 0 0 100%); } }
+    @keyframes lpLine { 0% { transform: scaleX(0); transform-origin: left center; } 40% { transform: scaleX(1); transform-origin: left center; } 72% { transform: scaleX(1); transform-origin: right center; } 92%, 100% { transform: scaleX(0); transform-origin: right center; } }
 
     .corner {
       position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 2;
@@ -67,15 +65,15 @@
       .lock input { width: 100%; flex: 1; }
       .go { justify-items: end; }
     }
-    @media (prefers-reduced-motion: reduce) { .caret { animation: none; } .shake { animation: none; } .lock button { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .loop-word { animation: none; clip-path: none; } .loop-line::after { animation: none; transform: scaleX(1); } .shake { animation: none; } .lock button { transition: none; } }
   </style>
 </head>
 <body>
-  <div id="logoBg" data-fill=".36" aria-hidden="true"></div>
-
-  <main class="soon">
-    <h1 aria-label="Coming soon"><span id="typed" aria-hidden="true">Coming soon</span><span class="caret" aria-hidden="true"></span></h1>
-    @if ($siteLock['message'] !== '')<p>{{ $siteLock['message'] }}</p>@endif
+  <main class="soon" role="status" aria-label="Loading">
+    <div class="loop">
+      <img src="{{ asset(Brand::LOGO) }}" alt="Volbeat" class="loop-word">
+      <div class="loop-line" aria-hidden="true"></div>
+    </div>
   </main>
 
   <div class="corner">
@@ -94,19 +92,5 @@
 @endif
   </div>
 
-  <script>
-  /* Ketikan: "Coming soon" diketik huruf demi huruf, kursor terus berkedip. Reduced motion / tanpa JS: teks langsung tampil. */
-  (function () {
-    var el = document.getElementById('typed');
-    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var text = el.textContent, i = 0;
-    el.textContent = '';
-    setTimeout(function type() {
-      el.textContent = text.slice(0, ++i);
-      if (i < text.length) setTimeout(type, 70 + Math.random() * 90);
-    }, 700);
-  })();
-  </script>
-  <script type="module" src="{{ siteAsset('assets/js/logo-bg.js') }}"></script>
 </body>
 </html>

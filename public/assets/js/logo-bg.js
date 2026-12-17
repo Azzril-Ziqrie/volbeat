@@ -44,7 +44,8 @@ const DATA={"w":1200,"h":485,"shapes":[[[225.5,100],[445,276.5],[695.5,482],[689
     renderer.render(scene,camera);
   });
   // setelah lewat hero, latar sedikit meredup agar konten tetap terbaca
-  function onScroll(){var p=Math.min(scrollY/(innerHeight*.8),1);host.style.opacity=(1-.35*p).toFixed(3)}
+  var foot=document.querySelector('.site-footer');
+  function onScroll(){var p=Math.min(scrollY/(innerHeight*.8),1),f=1;if(foot){var t=foot.getBoundingClientRect().top;f=Math.max(0,Math.min(1,(t-innerHeight*.45)/(innerHeight*.45)))}host.style.opacity=((1-.35*p)*f).toFixed(3)}
   addEventListener('scroll',onScroll,{passive:true});onScroll();
   if(new URLSearchParams(location.search).has('dbg'))host.style.background='#8a8a8a';
   document.documentElement.classList.add('logo-bg-ready');
