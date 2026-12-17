@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volbeat — 3D Logo</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#fff}
+body.light{background:radial-gradient(circle at 50% 40%,#f4f4f4,#bdbdbd)}
+canvas{display:block;width:100%;height:100%;cursor:grab}canvas:active{cursor:grabbing}
+</style>
+<script type="importmap">{"imports":{"three":"./assets/js/vendor/three/three.module.js"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from './assets/js/vendor/three/jsm/OrbitControls.js';
+import {RoomEnvironment} from './assets/js/vendor/three/jsm/RoomEnvironment.js';
+const DATA={"w":1200,"h":485,"shapes":[[[225.5,100],[445,276.5],[695.5,482],[689,483.5],[596,483.5],[589,481.5],[361,293.5],[185,156.5],[181.5,152]],[[1159.5,1],[1189,1.5],[1117,8.5],[1047,19.5],[987,31.5],[906,51.5],[838,71.5],[780,90.5],[681,127.5],[577,173.5],[484,222.5],[424,259.5],[372.5,218],[396,204.5],[457,174.5],[545,136.5],[628,105.5],[673,90.5],[761,64.5],[857,40.5],[964,20.5],[1071,6.5]],[[29.5,176],[165,175.5],[256.5,247],[185,293.5]],[[308.5,254],[310,253.5],[360,293.5],[363.5,298],[320,328.5],[256,378.5],[197,428.5],[141,480.5],[1.5,480],[20,461.5],[61,425.5],[135,367.5],[222,307.5]],[[365.5,335],[369,335.5],[382,345.5],[548.5,479],[416,479.5],[300.5,384],[303,380.5]]]};
+if(new URLSearchParams(location.search).get('bg')==='light')document.body.classList.add('light');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+const camera=new THREE.PerspectiveCamera(32,1,1,5000);camera.position.set(0,-60,1350);
+const key=new THREE.DirectionalLight(0xfff1d6,2.2);key.position.set(-400,500,700);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-700,right:700,top:400,bottom:-400,near:100,far:2500});key.shadow.bias=-0.0004;scene.add(key);
+scene.add(new THREE.HemisphereLight(0xffffff,0x555555,.35));
+const mat=new THREE.MeshPhysicalMaterial({color:0xf5ecd4,transmission:.5,thickness:60,ior:1.45,roughness:.04,metalness:.15,
+  attenuationColor:new THREE.Color(0xeadcb8),attenuationDistance:180,clearcoat:1,clearcoatRoughness:.02,specularIntensity:1,envMapIntensity:2.6});
+const lineMat=new THREE.LineBasicMaterial({color:0xfffbee});
+const group=new THREE.Group();
+for(const pts of DATA.shapes){
+  const s=new THREE.Shape(pts.map(([x,y])=>new THREE.Vector2(x-DATA.w/2,-(y-DATA.h/2))));
+  const g=new THREE.ExtrudeGeometry(s,{depth:90,bevelEnabled:true,bevelThickness:12,bevelSize:9,bevelSegments:8,curveSegments:1});
+  g.translate(0,0,-45);const m=new THREE.Mesh(g,mat);group.add(m);
+  const ln=new THREE.LineSegments(new THREE.EdgesGeometry(g,28),lineMat);group.add(ln);
+}
+scene.add(group);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(4000,2000),new THREE.ShadowMaterial({opacity:.0}));ground.position.z=-250;ground.receiveShadow=true;scene.add(ground);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=500;controls.maxDistance=2600;
+function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();const need=1150/Math.min(1,camera.aspect*.9);if(!size.done){camera.position.setLength(need/ (2*Math.tan(THREE.MathUtils.degToRad(16)))*1.15);size.done=1}}
+addEventListener('resize',size);size();
+let t0=performance.now(),idle=true;controls.addEventListener('start',()=>idle=false);
+renderer.setAnimationLoop(()=>{const t=(performance.now()-t0)/1000;if(idle)group.rotation.y=Math.sin(t*.6)*.65;group.rotation.x=Math.sin(t*.4)*.06;controls.update();renderer.render(scene,camera)});
+window.__ready=true;
+</script></body></html>

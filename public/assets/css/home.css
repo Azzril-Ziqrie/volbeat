@@ -1,0 +1,347 @@
+/* Halaman depan: hero, intro, galeri foto/GIF, pop-up mata uang. Dimuat setelah site.css. */
+
+/* ── pop-up mata uang ────────────────────────────────────── */
+#currencyGate{position:fixed;inset:0;z-index:100000;display:flex;align-items:flex-end;justify-content:center}
+#currencyGate::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55);animation:cg-veil .3s ease both}
+html.cg-skip #currencyGate{display:none}
+body.cg-lock{overflow:hidden}
+
+#currencyGate .cg-sheet{
+  position:relative;outline:none;width:100%;max-width:460px;max-height:92vh;max-height:92dvh;overflow-y:auto;
+  padding:16px 20px calc(20px + env(safe-area-inset-bottom));
+  background:#fff;color:var(--ink);border-radius:28px 28px 0 0;
+  box-shadow:0 24px 70px rgba(0,0,0,.3);
+  animation:cg-up .45s cubic-bezier(.2,.9,.25,1) both;
+}
+#currencyGate .cg-head{display:flex;align-items:center;justify-content:space-between}
+#currencyGate .cg-head img{width:auto;height:30px}
+#currencyGate .cg-close{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#f2f2f2}
+#currencyGate .cg-title{margin-top:20px;font-size:1.75rem;line-height:1.15;font-weight:500;letter-spacing:-.025em;text-wrap:balance}
+#currencyGate .cg-sub{margin-top:8px;font-size:.9375rem;line-height:1.45;color:#555}
+
+#currencyGate .cg-tiles{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:24px}
+#currencyGate .cg-tile{
+  display:flex;flex-direction:column;min-width:0;padding:18px 16px 16px;border-radius:18px;background:#f2f2f2;
+  transition:transform .12s ease-out,background-color .15s ease;
+}
+#currencyGate .cg-tile:hover{background:#e8e8e8}
+#currencyGate .cg-rec,#currencyGate .cg-rec:hover{background:var(--ink);color:#fff}
+#currencyGate .cg-opt:active{transform:scale(.97)}
+#currencyGate .cg-opt:focus-visible,#currencyGate select:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#currencyGate .cg-code{font-size:2.5rem;line-height:1;font-weight:500;letter-spacing:-.035em}
+#currencyGate .cg-name{margin-top:20px;font-size:.875rem;font-weight:500;line-height:1.3}
+#currencyGate .cg-rate{margin-top:2px;font-size:.8125rem;color:#555;font-variant-numeric:tabular-nums}
+#currencyGate .cg-rec .cg-rate{color:#c4c4c4}
+
+#currencyGate .cg-more{position:relative;margin-top:10px}
+#currencyGate .cg-more::after{content:"";position:absolute;right:20px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+#currencyGate select{
+  -webkit-appearance:none;appearance:none;width:100%;min-height:52px;padding:0 44px 0 16px;
+  font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid #d6d6d6;border-radius:14px;cursor:pointer;
+}
+
+@media(min-width:700px){
+  #currencyGate{align-items:center;padding:24px}
+  #currencyGate .cg-sheet{padding:24px 28px 28px;border-radius:28px}
+}
+@keyframes cg-veil{from{opacity:0}to{opacity:1}}
+@keyframes cg-up{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  #currencyGate::before,#currencyGate .cg-sheet{animation:none}
+  #currencyGate .cg-tile{transition:none}
+}
+
+/* ══ halaman depan — tata letak mengikuti referensi (SNIDER.png) ══════════════
+   Urutan: navbar → hero slideshow → link shop → journal → produk → info toko → footer.
+   Desktop memakai grid 8 kolom (--home-cols) supaya kolom Journal, info toko, tile, dan footer sejajar;
+   mobile menumpuk ke satu kolom dengan baris yang bisa digeser. */
+body.home{
+  --announce-h:0px;     /* tinggi bar pengumuman; diisi oleh .has-announce */
+  --home-gap:10px;
+  --home-text:12px;      /* teks kecil gaya editorial; dinaikkan di mobile */
+  --home-label-track:.04em;
+}
+@media(max-width:700px){body.home{--home-text:13px}}
+@media(min-width:900px){body.home{--home-gap:12px}}
+
+.home-main{padding-top:var(--announce-h)} /* banner mulai dari atas; header transparan menumpang di atasnya */
+
+/* ── navbar: Menu (tiga garis) di ujung kiri, logo di tengah, Search/Cart di kanan ── */
+body.home .navbar.is-solid{border-bottom:1px solid var(--line)}
+body.home .nav-left{margin-left:0}
+body.home .menu-icon-wrap{justify-content:center;width:44px;height:44px;margin-left:-12px;transition:transform .12s ease-out}
+body.home .menu-icon-wrap::before{content:'';display:block;width:20px;height:1px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor;font-size:0;transition:opacity .2s}
+body.home .menu-icon-wrap:hover::before{opacity:.6}
+body.home .menu-icon-wrap:active{transform:scale(.94);opacity:1}
+body.home .nav-center{position:absolute;left:50%;top:0;bottom:0;display:flex;align-items:center;transform:translateX(-50%);order:0}
+body.home .brand-mark{padding:6px}
+@media(max-width:600px){
+  body.home .nav-btn{font-size:12px}
+}
+
+/* ── hero: slideshow banner selebar layar; desktop memenuhi sisa tinggi layar di bawah navbar ── */
+.hero{position:relative;height:72svh;min-height:420px;background:#111;overflow:hidden}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 1.2s ease}
+.hero-slide.is-active{opacity:1}
+.hero-slide--video{background:#111}
+.hero-slide--default{background:#111 url(../video/hero-poster.jpg) center/cover no-repeat}
+@media(max-width:768px){.hero-slide--default{background-image:url(../video/hero-mobile-poster.jpg)}}
+@media(prefers-reduced-motion:reduce){.hero-slide{transition:opacity .3s linear}}
+@media(min-width:900px){.hero{height:calc(100svh - var(--announce-h));min-height:520px}}
+
+/* "Shop now": di atas video, pojok kanan bawah. Gradasi tipis di dasar video + bayangan halus menjaga teks putih
+   tetap terbaca di atas frame terang (vibrancy: sedikit lebih tebal, tracking sedikit lebih lebar). */
+.hero::after{content:'';position:absolute;inset:auto 0 0 0;height:32%;background:linear-gradient(transparent,rgba(0,0,0,.42));pointer-events:none}
+.hero-cta{position:absolute;right:var(--gutter);bottom:max(clamp(20px,3vw,36px),env(safe-area-inset-bottom));z-index:2;padding:8px 0;color:#fff;font-size:var(--home-text);font-weight:500;letter-spacing:var(--home-label-track);text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.4);transition:opacity .2s ease,transform .12s ease-out}
+.hero-cta:hover{opacity:.7}
+.hero-cta:active{opacity:.6;transform:scale(.97)}
+.hero-cta:focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+/* ── journal: deretan foto 16:9 rata kiri; kalau lebih dari muat, digeser ke kanan ──
+   Foto berikutnya sengaja "mengintip" di tepi kanan sebagai petunjuk bisa digeser. Sentuhan memakai scroll bawaan
+   (momentum + rubber-band dari browser); mouse bisa menyeret (lihat home.js). */
+.journal{padding:clamp(56px,8vw,112px) 0 0}
+.journal-strip{display:flex;gap:var(--home-gap);overflow-x:auto;padding:0 var(--gutter);scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.journal-strip::-webkit-scrollbar{display:none}
+/* baris yang bisa diseret dengan mouse (home.js → enableDragScroll) */
+.journal-strip.is-scrollable{cursor:grab}
+.journal-strip.is-dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.journal-card{flex:0 0 clamp(280px,30vw,520px);display:flex;flex-direction:column;gap:2px;scroll-snap-align:start;font-size:var(--home-text);letter-spacing:.01em;transition:opacity .2s ease}
+.journal-card:active{opacity:.7}
+.journal-card img,.journal-card video{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:12px;background:var(--tile);-webkit-user-drag:none}
+.journal-card img:last-child,.journal-card video:last-child{margin-bottom:0}
+.journal-card__title{text-transform:uppercase;letter-spacing:var(--home-label-track)}
+.journal-card__sub{color:var(--ink-2)}
+.journal-card__more{align-self:flex-start;margin-top:2px}
+@media(max-width:700px){.journal-card{flex-basis:min(82vw,460px)}}
+
+/* ── tombol panah baris geser (produk & community) ───────── */
+.slider-nav{display:flex;gap:8px;margin-left:auto}
+.slider-nav[hidden]{display:none}
+.slider-nav button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);transition:opacity .2s ease,transform .12s ease-out}
+.slider-nav button:active{transform:var(--press)}
+.slider-nav button:disabled{opacity:.35;cursor:default;transform:none}
+.slider-nav svg{width:20px;height:20px}
+.shelf .slider-nav button{background:var(--tile)}
+
+/* ── produk di beranda: satu baris, digeser; produk berikutnya mengintip di tepi kanan ── */
+body.home .shelf-head{flex-direction:row;align-items:center}
+body.home .shelf-head--nav{padding-top:0}
+.product-row{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:22.6%;gap:32px 14px;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.product-row::-webkit-scrollbar{display:none}
+.product-row > *{scroll-snap-align:start;min-width:0}
+.product-row:focus-visible,.product-row > :focus-visible{outline-offset:-2px}
+.product-row.is-scrollable{cursor:grab}
+.product-row.is-dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+@media(max-width:1100px){.product-row{grid-auto-columns:30%}}
+@media(max-width:700px){.product-row{grid-auto-columns:44%;gap:20px 8px}}
+
+/* ── community: judul + kartu putih (foto kiri, nama & @username kanan), digeser ke kanan ──
+   Kartu pertama sejajar judul; kartu berikutnya sengaja mengintip di tepi kanan sebagai petunjuk bisa digeser.
+   Jarak atas datang dari padding .shelf di atasnya. */
+.community{margin-bottom:clamp(56px,6vw,80px);padding:clamp(20px,2.4vw,32px) 0;background:#f1f0ed}
+.community-head{display:flex;align-items:center;gap:16px;min-height:44px;padding:0 var(--gutter);margin-bottom:clamp(12px,1.4vw,20px)}
+.community-title{font-size:clamp(22px,2.1vw,36px);font-weight:400;letter-spacing:-.01em;line-height:1.2}
+.community-strip{display:flex;gap:16px;overflow-x:auto;padding:0 var(--gutter);scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.community-strip::-webkit-scrollbar{display:none}
+.community-strip:focus-visible,.community-card:focus-visible{outline-offset:-2px}
+.community-strip.is-scrollable{cursor:grab}
+.community-strip.is-dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.community-card{flex:0 0 46%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);aspect-ratio:3/2;overflow:hidden;border-radius:var(--r-lg);background:#fff;scroll-snap-align:start}
+.community-card img,.community-card video{width:100%;height:100%;min-height:0;object-fit:cover;background:var(--tile);-webkit-user-drag:none}
+.community-info{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:16px clamp(16px,3.5vw,56px);font-size:clamp(13px,.95vw,16px);overflow-wrap:anywhere}
+.community-handle{color:var(--ink-2);text-transform:uppercase}
+@media(max-width:899px){.community-card{flex-basis:80%}}
+/* HP: foto di atas, nama di bawah, supaya @username panjang tidak terpotong-potong */
+@media(max-width:600px){
+  .community-card{flex-basis:78%;display:flex;flex-direction:column;aspect-ratio:auto}
+  .community-card img,  .community-card video{height:auto;aspect-ratio:4/5}
+  .community-info{padding:14px 16px 16px}
+}
+
+/* ── kategori: beri napas dari banner/journal di atasnya (sebelumnya hanya 14px) ── */
+body.home .category-bar{padding-top:clamp(40px,6vw,80px)}
+
+/* ── footer di beranda: grid 8 kolom — tautan | Newsletter | logo | tautan | legal ──
+   Semua kolom memakai metrik teks yang sama (12px, leading 1.6, padding atas 2px) supaya baris pertama tiap kolom
+   sejajar; kolom paling kiri dan paling kanan menempel ke margin halaman. */
+body.home .site-footer{margin-top:0;font-size:var(--home-text);line-height:1.6;letter-spacing:.01em}
+body.home .footer-inner{padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(40px,5vw,72px)}
+body.home .footer-brand{display:flex;justify-content:center;padding:clamp(32px,6vw,56px) 0 0}
+body.home .footer-brand img{width:auto;height:18px}
+@media(min-width:900px){body.home .footer-brand img{height:20px}}
+body.home .footer-group a{padding:2px 0;font-size:inherit}
+body.home .footer-news{gap:8px}
+body.home .footer-news__title{padding:2px 0;font-size:inherit;font-weight:400;letter-spacing:var(--home-label-track);text-transform:uppercase}
+/* newsletter: isian bergaris bawah + tombol teks, bukan kotak bertepi */
+body.home .footer-news__row{align-items:flex-end;gap:10px;border-bottom:1px solid var(--ink)}
+body.home .footer-news__input{height:28px;padding:0;border:0;border-radius:0;background:transparent;font-size:inherit;box-shadow:none}
+body.home .footer-news__input::placeholder{color:var(--ink-2)}
+body.home .footer-news__btn{height:28px;padding:0;border:0;border-radius:0;background:transparent;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+body.home .footer-news__btn:hover{background:transparent;opacity:.55}
+body.home .footer-news__msg{min-height:0;font-size:inherit}
+body.home .footer-news__msg:empty{display:none}
+body.home .footer-copy{font-size:inherit;line-height:inherit}
+/* copyright + credit selalu satu baris: di layar sempit huruf mengecil mengikuti lebar (footer.php mengecilkan lagi bila perlu) */
+@media(max-width:600px){.footer-copy,body.home .footer-copy{font-size:min(11px,2.45vw)}}
+@media(min-width:900px){
+  body.home .footer-inner{grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--home-gap);align-items:start}
+  body.home .footer-group:first-child{grid-column:1 / 3;grid-row:2}        /* tepi kiri sejajar margin */
+  body.home .footer-group:nth-child(2){grid-column:6 / 8;grid-row:2}
+  body.home .footer-news{grid-column:3 / 5;grid-row:2;max-width:calc(100% - 56px)}
+  body.home .footer-brand{grid-column:1 / -1;grid-row:1;justify-self:start;padding:0 0 28px}   /* logo: kiri atas footer */
+  body.home .footer{grid-column:1 / -1;grid-row:3;padding:clamp(32px,4vw,56px) 0 0;text-align:right}   /* baris sendiri, rata kanan sejajar margin */
+}
+@media(max-width:899px){
+  body.home .footer-links-row{display:grid;gap:20px}
+  body.home .footer-inner>.footer-news{margin-top:clamp(32px,8vw,48px)}
+  body.home .footer{padding-top:24px}
+}
+
+/* ── gallery (foto / GIF dari admin) ─────────────────── */
+.media{padding:clamp(48px,8vw,140px) 0 0}
+.media--bottom{padding:0 0 clamp(48px,8vw,120px)}
+.media-item{margin:0}
+.media-link{display:block}
+.media-item img,.media-item video{display:block;width:100%;height:auto;background:var(--tile)}
+.media-strip .media-item{overflow:hidden}
+.media-strip{display:flex;gap:12px;overflow-x:auto;padding:0 var(--gutter);scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.media-strip::-webkit-scrollbar{display:none}
+.media-strip > *{flex:0 0 auto;scroll-snap-align:start}
+.media-strip .media-item img,.media-strip .media-item video{width:auto;max-width:none;height:clamp(300px,62vh,700px)}
+.media-item figcaption{display:flex;flex-direction:column;padding:8px var(--gutter) 0}
+
+.media-strip .media-item figcaption{padding-left:0;padding-right:0}
+.media-title{font-weight:500;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.media-sub{color:var(--mute)}
+/* Teks brand di atas video pertama */
+.media-item.has-overlay{position:relative;background:#111}
+.media-item.has-overlay::after{content:'';position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,.62));pointer-events:none}
+.has-overlay figcaption{position:absolute;z-index:1;left:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);max-width:min(460px,calc(100% - 32px));padding:0;color:#fff;gap:6px}
+.has-overlay .media-title{font-size:clamp(14px,1.25vw,17px);font-weight:500;letter-spacing:-.01em;line-height:1.3;text-decoration:none}
+.has-overlay .media-text,.has-overlay .media-more{font-size:11px;line-height:1.55;color:rgba(255,255,255,.85)}
+.has-overlay .media-more a{color:#fff}
+/* Mobile: baris geser dengan "intip" item berikutnya. Foto = kartu portrait; video lebih lebar & gelap supaya jadi sorotan. */
+@media(max-width:700px){
+  .media{padding:clamp(40px,12vw,64px) 0 0}
+  .media--bottom{padding:0 0 clamp(40px,12vw,64px)}
+  .media-strip{gap:10px;scroll-snap-type:x proximity}
+  .media-item{width:68vw;background:var(--tile)}
+  .media-strip .media-item img,  .media-strip .media-item video{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+  .media-item.is-video{display:flex;flex-direction:column;justify-content:center;width:88vw;background:#111;color:#fff}
+  .media-strip .media-item.is-video img,  .media-strip .media-item.is-video video{aspect-ratio:16/9}
+  .media-item.has-overlay::after{display:none}
+  .media-item.has-overlay figcaption{position:static;max-width:none;padding:16px 16px 18px;gap:6px}
+  .has-overlay .media-title{font-size:15px}
+}
+/* Baris di bawah produk (mobile & desktop): satu item landscape 16:9 per layar, geser otomatis + panah (home.js). */
+.media-nav{display:none}
+.media--bottom{position:relative}
+.media--bottom .media-strip{gap:var(--gutter);scroll-snap-type:x mandatory}
+.media--bottom .media-strip > *{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+.media--bottom .media-item,.media--bottom .media-item.is-video{width:100%}
+.media--bottom .media-strip .media-item img,.media--bottom .media-strip .media-item video,.media--bottom .media-strip .media-item.is-video img,.media--bottom .media-strip .media-item.is-video video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.media--bottom .media-nav{display:flex;justify-content:space-between;position:absolute;left:calc(var(--gutter) + 8px);right:calc(var(--gutter) + 8px);top:calc((100vw - 2 * var(--gutter)) * 9 / 32);transform:translateY(-50%);pointer-events:none}
+.media-nav button{pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer;transition:opacity .2s ease,transform .12s ease-out}
+.media-nav button:active{transform:scale(.94);opacity:.8}
+.media-nav button:focus-visible{outline:2px solid #fff;outline-offset:-2px;box-shadow:0 0 0 2px rgba(0,0,0,.6)}
+.media-nav svg{width:26px;height:26px;filter:drop-shadow(0 0 2px rgba(0,0,0,.7)) drop-shadow(0 1px 4px rgba(0,0,0,.45))}
+.media--bottom .media-strip.is-dragging{scroll-snap-type:none}
+
+/* ── reduced motion ──────────────────────────────────────── */
+
+/* ── announcement bar (paling atas, di atas navbar; diatur dari admin) ── */
+body.home.has-announce{--announce-h:38px}
+body.home.has-announce .navbar{top:var(--announce-h)}
+/* scroll ke bawah: bar pengumuman naik keluar layar dan navbar mengisi tempatnya; scroll ke atas: muncul lagi (home.js) */
+body.home.has-announce .announce:not(.announce--inline),body.home.has-announce .navbar{transition:transform .35s var(--ease)}
+body.home.has-announce.announce-hidden .announce:not(.announce--inline),body.home.has-announce.announce-hidden .navbar{transform:translateY(calc(var(--announce-h) * -1))}
+body.home.has-announce .announce:not(.announce--inline):focus-within{transform:none}
+@media(prefers-reduced-motion:reduce){body.home.has-announce .announce:not(.announce--inline),body.home.has-announce .navbar{transition:none}}
+.announce{position:fixed;top:0;left:0;right:0;z-index:61;overflow:hidden;height:var(--announce-h);background:var(--bg);border-bottom:1px solid var(--line-strong);color:var(--ink);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+/* bar kedua di dalam isi halaman (di atas section Community): ikut tergulung, tidak menempel */
+.announce.announce--inline{position:relative;z-index:auto;height:38px;border-top:1px solid var(--line-strong)}
+.announce__msg{display:inline-block;padding:0 28px;white-space:nowrap;color:inherit}
+a.announce__msg:hover{text-decoration:underline;text-underline-offset:3px}
+.announce__sep{opacity:.4}
+.announce--marquee .announce__track{display:flex;width:max-content;height:100%;align-items:center}
+.announce--marquee .announce__group{display:flex;flex:0 0 auto;min-width:100vw;align-items:center;justify-content:space-around;animation:announce-scroll var(--announce-speed) linear infinite}
+.announce--marquee:hover .announce__group{animation-play-state:paused}
+@keyframes announce-scroll{to{transform:translateX(-100%)}}
+.announce__stage{position:relative;height:100%}
+.announce__slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;transition:opacity .5s ease,transform .5s var(--ease)}
+.announce__slide.is-active{opacity:1;pointer-events:auto}
+.announce__slide.no-t{transition:none}
+.announce__slide .announce__msg{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.announce--slide .announce__slide{transform:translateY(100%)}
+.announce--slide .announce__slide.is-active{transform:none}
+.announce--slide .announce__slide.is-out{transform:translateY(-100%)}
+/* drift: masuk dari kiri sambil fade-in, diam selama --announce-speed, lalu keluar ke kanan.
+   Arah masuk & keluar searah, jadi pesan terasa terus mengalir ke kanan. */
+.announce--drift{--drift:28px}
+.announce--drift .announce__slide{transform:translateX(calc(var(--drift) * -1));transition:opacity .6s ease,transform .9s var(--ease)}
+.announce--drift .announce__slide.is-active{transform:none}
+.announce--drift .announce__slide.is-out{transform:translateX(var(--drift));transition-duration:.4s,.6s}
+.announce--drift .announce__slide.is-intro{animation:announce-drift-in .9s var(--ease) .2s both}
+@keyframes announce-drift-in{from{opacity:0;transform:translateX(calc(var(--drift) * -1))}}
+@media(prefers-reduced-motion:reduce){
+  .announce--marquee .announce__group{animation:none}
+  .announce--marquee .announce__group[aria-hidden]{display:none}
+  .announce__slide,.announce--slide .announce__slide,.announce--drift .announce__slide{transform:none!important;animation:none!important}
+}
+  .announce--marquee .announce__group[aria-hidden]{display:none}
+}
+
+/* ── tulisan berjalan "VOLBEAT" di bawah banner ── */
+.brand-ticker{overflow:hidden;padding:clamp(18px,2.4vw,30px) 0;white-space:nowrap}
+.brand-ticker__track{display:flex;width:max-content;animation:brand-ticker 90s linear infinite}
+.brand-ticker__track span{padding:0 clamp(18px,2.6vw,36px);font-size:var(--home-text);font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+@keyframes brand-ticker{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.brand-ticker__track{animation:none}}
+
+/* ── Hero 3D: logo kaca berputar jadi latar tetap; konten di atasnya berkaca buram ── */
+body.home{background:#fff}
+#logoBg{position:fixed;inset:0;z-index:0;pointer-events:none}
+#logoBg canvas{display:block;width:100%;height:100%}
+.home-main{position:relative;z-index:1}
+.hero--3d{background:transparent;overflow:visible}
+.hero--3d::after{display:none}
+body.home .home-main>:not(.hero),body.home footer{position:relative;background:transparent}
+body.home footer{z-index:1}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Latar putih: navbar selalu hitam (teks, ikon, logo), tanpa mode putih di atas hero */
+body.home .navbar--overlay:not(.is-solid):not(:has(.nav-mega:hover,.nav-mega:focus-within)){color:var(--ink)}
+body.home .navbar--overlay:not(.is-solid):not(:has(.nav-mega:hover,.nav-mega:focus-within)) .menu-icon-wrap::before,
+body.home .navbar--overlay:not(.is-solid):not(:has(.nav-mega:hover,.nav-mega:focus-within)) .nav-btn,
+body.home .navbar--overlay:not(.is-solid):not(:has(.nav-mega:hover,.nav-mega:focus-within)) .search-form input{font-weight:500;text-shadow:none}
+body.home .navbar--overlay:not(.is-solid):not(:has(.nav-mega:hover,.nav-mega:focus-within)) .brand-mark img{filter:none}
+
+/* Navbar transparan terus (juga setelah scroll); panel mega-menu tetap putih saat dihover */
+body.home .navbar:not(:has(.nav-mega:hover,.nav-mega:focus-within)),
+body.home .navbar.is-solid:not(:has(.nav-mega:hover,.nav-mega:focus-within)){background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;color:var(--ink)}
+body.home .navbar,body.home .navbar.is-solid{border:0;border-bottom:0}
+body.home .navbar::after,body.home .navbar::before{display:none}
+
+/* Ticker ikut terlihat di layar pertama: tinggi hero dikurangi tinggi ticker, jadi tidak tergantung resolusi monitor */
+:root{--ticker-h:clamp(56px,6vw,76px)}
+.brand-ticker{min-height:var(--ticker-h);display:flex;align-items:center}
+.hero--3d{height:calc(100svh - var(--announce-h,0px) - var(--ticker-h));min-height:360px}
+/* pindah kategori / search tanpa reload */
+.home-main{transition:opacity .15s ease}
+.home-main.is-loading #products{opacity:.45;pointer-events:none;transition:opacity .15s ease}
+.brand-ticker__track{flex:none}
+.brand-ticker__track span{flex:none;white-space:nowrap}
+
+/* Produk: grid 4 kolom di desktop, 2 kolom di mobile/tablet (bukan baris geser) */
+.shelf .product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 14px}
+@media(max-width:899px){.shelf .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 8px}}
+
+/* Mobile: grid produk lebih kecil, di tengah, dan renggang supaya logo 3D di belakang terlihat */
+@media(max-width:899px){
+  .shelf .product-grid{width:min(100%,330px);margin:0 auto;gap:52px 28px}
+  .shelf .product-info{text-align:center}
+  .shelf .product-price{justify-content:center}
+  .shelf-head{justify-content:center;text-align:center}
+}
