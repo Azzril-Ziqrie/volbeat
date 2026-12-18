@@ -13,9 +13,9 @@ const DATA={"w":1200,"h":485,"shapes":[[[225.5,100],[445,276.5],[695.5,482],[689
   scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
   var camera=new THREE.PerspectiveCamera(32,1,10,60000);
   var key=new THREE.DirectionalLight(0xffffff,.85);key.position.set(-700,500,600);scene.add(key);var rim=new THREE.DirectionalLight(0xffeccc,.6);rim.position.set(700,-300,-400);scene.add(rim);
-  scene.add(new THREE.HemisphereLight(0xfaf6ec,0x4a4438,.5));
-  var mat=new THREE.MeshStandardMaterial({color:0xe3d8bb,roughness:.55,metalness:0,envMapIntensity:.12,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
-  var lineMat=new THREE.LineBasicMaterial({color:0x2a2519,transparent:true,opacity:1});
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8a8a86,.6));
+  var mat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5,metalness:0,envMapIntensity:.12,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+  var lineMat=new THREE.LineBasicMaterial({color:0x4a4a46,transparent:true,opacity:1});
   var group=new THREE.Group();
   DATA.shapes.forEach(function(pts){
     var s=new THREE.Shape(pts.map(function(p){return new THREE.Vector2(p[0]-DATA.w/2,-(p[1]-DATA.h/2))}));
@@ -25,7 +25,7 @@ const DATA={"w":1200,"h":485,"shapes":[[[225.5,100],[445,276.5],[695.5,482],[689
   });
   scene.add(group);
   var sc=document.createElement('canvas');sc.width=sc.height=256;var cx=sc.getContext('2d'),gr=cx.createRadialGradient(128,128,0,128,128,128);
-  gr.addColorStop(0,'rgba(60,50,35,.38)');gr.addColorStop(1,'rgba(60,50,35,0)');cx.fillStyle=gr;cx.fillRect(0,0,256,256);
+  gr.addColorStop(0,'rgba(40,40,36,.32)');gr.addColorStop(1,'rgba(40,40,36,0)');cx.fillStyle=gr;cx.fillRect(0,0,256,256);
   var shadow=new THREE.Mesh(new THREE.PlaneGeometry(DATA.w*1.1,DATA.h*.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));
   shadow.rotation.x=-Math.PI/2;shadow.position.y=-DATA.h*.5-60;scene.add(shadow);
   function size(){
@@ -44,7 +44,8 @@ const DATA={"w":1200,"h":485,"shapes":[[[225.5,100],[445,276.5],[695.5,482],[689
     renderer.render(scene,camera);
   });
   // setelah lewat hero, latar sedikit meredup agar konten tetap terbaca
-  function onScroll(){var p=Math.min(scrollY/(innerHeight*.8),1);host.style.opacity=(1-.35*p).toFixed(3)}
+  var base=document.body.classList.contains('home')?1:.38; // halaman isi: lebih redup agar teks terbaca
+  function onScroll(){var p=Math.min(scrollY/(innerHeight*.8),1);host.style.opacity=(base*(1-.35*p)).toFixed(3)}
   addEventListener('scroll',onScroll,{passive:true});onScroll();
   if(new URLSearchParams(location.search).has('dbg'))host.style.background='#8a8a8a';
   document.documentElement.classList.add('logo-bg-ready');

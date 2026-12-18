@@ -11,7 +11,7 @@
   --mute:#8a8a8a;
   --tile:#f4f4f4;
   --line:#e8e8e8;
-  --bg:#fff;
+  --bg:#dcdcd9;
   --ok:#2e7d32;
   --err:#c62828;
   --line-strong:#d9d9d9;
@@ -468,3 +468,53 @@ body.home footer.site-footer .footer-inner{padding-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){.mobile-search,.mobile-search.is-open{transform:none;transition:opacity .15s ease,visibility 0s}}
 @media(prefers-reduced-transparency:reduce){.mobile-search{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Logo 3D putih berputar sebagai latar tetap di semua halaman (beranda memakai aturan sendiri di home.css) */
+#logoBg{position:fixed;inset:0;z-index:0;pointer-events:none}
+#logoBg canvas{display:block;width:100%;height:100%}
+body:not(.home) #logoBg{z-index:-1}
+
+/* Navbar transparan, teks hitam, tanpa garis di semua halaman (sama seperti beranda) */
+body:not(.home) .navbar:not(:has(.nav-mega:hover,.nav-mega:focus-within)){background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;color:var(--ink)}
+body:not(.home) .navbar{border:0}
+body:not(.home) .navbar::after,body:not(.home) .navbar::before{display:none}
+
+/* Footer di semua halaman = footer beranda (transparan, tanpa garis, newsletter bergaris bawah) */
+body:not(.home){--home-text:12px;--home-label-track:.04em;--home-gap:10px;}
+@media(max-width:700px){body:not(.home){--home-text:13px}}
+/* ── footer di beranda: grid 8 kolom — tautan | Newsletter | logo | tautan | legal ──
+   Semua kolom memakai metrik teks yang sama (12px, leading 1.6, padding atas 2px) supaya baris pertama tiap kolom
+   sejajar; kolom paling kiri dan paling kanan menempel ke margin halaman. */
+body:not(.home) .site-footer{margin-top:0;font-size:var(--home-text);line-height:1.6;letter-spacing:.01em}
+body:not(.home) .footer-inner{padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(40px,5vw,72px)}
+body:not(.home) .footer-brand{display:flex;justify-content:center;padding:clamp(32px,6vw,56px) 0 0}
+body:not(.home) .footer-brand img{width:auto;height:18px}
+@media(min-width:900px){body:not(.home) .footer-brand img{height:20px}}
+body:not(.home) .footer-group a{padding:2px 0;font-size:inherit}
+body:not(.home) .footer-news{gap:8px}
+body:not(.home) .footer-news__title{padding:2px 0;font-size:inherit;font-weight:400;letter-spacing:var(--home-label-track);text-transform:uppercase}
+/* newsletter: isian bergaris bawah + tombol teks, bukan kotak bertepi */
+body:not(.home) .footer-news__row{align-items:flex-end;gap:10px;border-bottom:1px solid var(--ink)}
+body:not(.home) .footer-news__input{height:28px;padding:0;border:0;border-radius:0;background:transparent;font-size:inherit;box-shadow:none}
+body:not(.home) .footer-news__input::placeholder{color:var(--ink-2)}
+body:not(.home) .footer-news__btn{height:28px;padding:0;border:0;border-radius:0;background:transparent;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+body:not(.home) .footer-news__btn:hover{background:transparent;opacity:.55}
+body:not(.home) .footer-news__msg{min-height:0;font-size:inherit}
+body:not(.home) .footer-news__msg:empty{display:none}
+body:not(.home) .footer-copy{font-size:inherit;line-height:inherit}
+/* copyright + credit selalu satu baris: di layar sempit huruf mengecil mengikuti lebar (footer.php mengecilkan lagi bila perlu) */
+@media(max-width:600px){.footer-copy,body:not(.home) .footer-copy{font-size:min(11px,2.45vw)}}
+@media(min-width:900px){
+  body:not(.home) .footer-inner{grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--home-gap);align-items:start}
+  body:not(.home) .footer-group:first-child{grid-column:1 / 3;grid-row:2}        /* tepi kiri sejajar margin */
+  body:not(.home) .footer-group:nth-child(2){grid-column:6 / 8;grid-row:2}
+  body:not(.home) .footer-news{grid-column:3 / 5;grid-row:2;max-width:calc(100% - 56px)}
+  body:not(.home) .footer-brand{grid-column:1 / -1;grid-row:1;justify-self:start;padding:0 0 28px}   /* logo: kiri atas footer */
+  body:not(.home) .footer{grid-column:1 / -1;grid-row:3;padding:clamp(32px,4vw,56px) 0 0;text-align:right}   /* baris sendiri, rata kanan sejajar margin */
+}
+@media(max-width:899px){
+  body:not(.home) .footer-links-row{display:grid;gap:20px}
+  body:not(.home) .footer-inner>.footer-news{margin-top:clamp(32px,8vw,48px)}
+  body:not(.home) .footer{padding-top:24px}
+}
+body:not(.home) .site-footer{position:relative;z-index:1;background:transparent;border-top:0}

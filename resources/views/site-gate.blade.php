@@ -17,7 +17,7 @@
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
     body {
-      position: relative; overflow: hidden; background: #fff; color: #111;
+      position: relative; overflow: hidden; background: #dcdcd9; color: #111;
       font: 13px/1.5 'Helvetica Now Text','Helvetica Neue',Helvetica,Arial,sans-serif;
       -webkit-font-smoothing: antialiased;
     }

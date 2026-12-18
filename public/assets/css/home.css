@@ -301,7 +301,7 @@ a.announce__msg:hover{text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.brand-ticker__track{animation:none}}
 
 /* ── Hero 3D: logo kaca berputar jadi latar tetap; konten di atasnya berkaca buram ── */
-body.home{background:#fff}
+body.home{background:var(--bg)}
 #logoBg{position:fixed;inset:0;z-index:0;pointer-events:none}
 #logoBg canvas{display:block;width:100%;height:100%}
 .home-main{position:relative;z-index:1}

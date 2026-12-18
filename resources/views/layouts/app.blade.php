@@ -107,6 +107,10 @@
 @stack('head')
 </head>
 <body class="{{ $o['bodyClass'] ?? '' }}">
+  @php $isHome = str_contains($o['bodyClass'] ?? '', 'home'); @endphp
+  @unless ($isHome)
+  <div id="logoBg" data-fill=".24" aria-hidden="true"></div>
+  @endunless
   @if (!empty($o['loader']))
     @include('partials.loader')
   @endif
@@ -131,6 +135,9 @@
   <script src="{{ siteAsset('assets/js/mini-cart.js') }}"></script>
   <script src="{{ siteAsset('assets/js/vendor/motion.js') }}"></script>
   <script src="{{ siteAsset('assets/js/site.js') }}"></script>
+  @unless ($isHome)
+  <script type="module" src="{{ siteAsset('assets/js/logo-bg.js') }}"></script>
+  @endunless
   @foreach (($o['modules'] ?? []) as $module)
   <script type="module" src="{{ siteAsset($module) }}"></script>
   @endforeach

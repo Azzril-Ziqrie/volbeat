@@ -10,7 +10,7 @@
     z-index: 100001; /* di atas pop-up mata uang (#currencyGate, 100000): intro dulu, baru pop-up */
     display: grid;
     place-items: center;
-    background: #fff;
+    background: #dcdcd9;
     transition: transform .9s cubic-bezier(.76, 0, .24, 1), visibility 0s .9s;
   }
   #global-loader.hidden { transform: translateY(-100%); visibility: hidden; pointer-events: none; }
