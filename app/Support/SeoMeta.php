@@ -30,8 +30,6 @@ final readonly class SeoMeta
             'name' => Brand::NAME,
             'url' => $origin.'/',
             'logo' => $origin.'/'.ltrim(Brand::LOGO, '/'),
-            'slogan' => Brand::TAGLINE,
-            'foundingDate' => Brand::EST,
             'email' => Brand::EMAIL,
             'sameAs' => $sameAs,
         ];

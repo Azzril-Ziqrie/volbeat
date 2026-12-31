@@ -2,7 +2,7 @@
 @use('App\Actions\Shop\BuildShopPage')
 @extends('layouts.app', ['layout' => [
     'title'        => 'Shop',
-    'description'  => 'Shop ' . \App\Support\Brand::NAME . ' — ' . \App\Support\Brand::TAGLINE,
+    'description'  => 'Shop ' . \App\Support\Brand::NAME,
     'css'          => ['assets/css/shop.css'],
     'bodyClass'    => 'page-shop',
     'searchAction' => url('shop'),

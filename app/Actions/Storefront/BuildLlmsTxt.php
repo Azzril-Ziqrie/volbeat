@@ -20,8 +20,7 @@ final readonly class BuildLlmsTxt
         $origin = Brand::URL;
 
         $text = '# ' . Brand::NAME . " (Volbeat)\n\n";
-        $text .= '> ' . Brand::TAGLINE . ' ' . Brand::NAME . ' is a vintage fashion store founded in ' . Brand::EST
-            . ' in Yogyakarta, Indonesia. It sells vintage clothing from leading brands, follows current trends, and ships to thousands of customers in Indonesia and abroad. Prices are listed in USD and do not include taxes.' . "\n\n";
+        $text .= '> ' . Brand::NAME . '. Prices are listed in USD and do not include taxes.' . "\n\n";
 
         $text .= "## About\n";
         foreach (Brand::aboutCopy() as $line) {
@@ -31,7 +30,7 @@ final readonly class BuildLlmsTxt
         $text .= "## Key pages\n";
         $text .= "- [Shop]({$origin}/shop): all current products\n";
         $text .= "- [Lookbook]({$origin}/lookbook): collections and photography\n";
-        $text .= "- [About]({$origin}/about): brand story\n";
+        $text .= "- [About]({$origin}/about): about the brand\n";
         $text .= "- [FAQ]({$origin}/faq): taxes, contact, product care\n";
         $text .= "- [Shipping]({$origin}/shipping): delivery information\n";
         $text .= "- [Contact]({$origin}/contact): " . Brand::EMAIL . "\n\n";

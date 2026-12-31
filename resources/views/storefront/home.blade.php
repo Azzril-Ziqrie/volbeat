@@ -1,7 +1,7 @@
 {{-- Beranda (dulu index.php). Data: App\Actions\Storefront\BuildHomePage. --}}
 @use('App\Actions\Storefront\BuildHomePage')
 @extends('layouts.app', ['layout' => [
-    'description'  => Brand::NAME . ' — ' . Brand::TAGLINE,
+    'description'  => Brand::NAME,
     'image'        => $heroPoster,
     'css'          => ['assets/css/home.css'],
     'currencyGate' => $gate,

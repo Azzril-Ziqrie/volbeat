@@ -41,7 +41,7 @@
 
       <section class="doc-sec reveal">
         <h2>Product Care</h2>
-        <p>Vintage pieces last longer with gentle care. Unless the label says otherwise:</p>
+        <p>Unless the label says otherwise:</p>
         <ul>
           <li>Turn it inside out</li>
           <li>Machine wash cold</li>

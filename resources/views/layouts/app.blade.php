@@ -45,7 +45,7 @@
 
     $seo         = app(\App\Support\SeoMeta::class);
     $pageTitle   = isset($o['title']) && $o['title'] !== '' ? $o['title'] . ' — ' . $brandName : $brandName;
-    $description = $o['description'] ?? ($brandName . ' — ' . \App\Support\Brand::TAGLINE);
+    $description = $o['description'] ?? $brandName;
     $origin      = \App\Support\Brand::URL;
     $image       = $o['image'] ?? \App\Support\Brand::ICON;
     $imageUrl    = preg_match('#^https?://#', $image) ? $image : $origin . '/' . ltrim($image, '/');

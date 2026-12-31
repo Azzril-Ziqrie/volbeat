@@ -29,15 +29,6 @@ final readonly class HomeMediaRenderer
     /** Sementara: banner Journal tampil gambar saja. Set true untuk memunculkan lagi teks dari dashboard. */
     public const JOURNAL_SHOW_TEXT = false;
 
-    /** Teks brand di atas video pertama di homepage (item bisa menimpanya dengan caption sendiri). 'link' = path, lewat url(). */
-    public const VIDEO_CAPTION = [
-        'title' => 'Vintage fashion from Yogyakarta, since 2018.',
-        'text' => 'Pieces from leading brands, picked to match how people dress right now.',
-        'more' => 'Read our story ',
-        'link_text' => 'here',
-        'link' => 'about',
-    ];
-
     /** GIF animasi ditata sama seperti video. */
     private const VIDEO_EXTENSION = 'gif';
 
@@ -64,26 +55,28 @@ final readonly class HomeMediaRenderer
 
     public function videoCaption(array $item): string
     {
-        $caption = self::VIDEO_CAPTION;
-        $title = $item['title'] ?: $caption['title'];
-        $text = $item['subtitle'] ?: $caption['text'];
+        $title = (string) $item['title'];
+        $text = (string) $item['subtitle'];
+        if ($title === '' && $text === '') {
+            return '';
+        }
 
         return '<figcaption>'
-            .'<span class="media-title">'.esc($title).'</span>'
-            .'<span class="media-text">'.esc($text).'</span>'
-            .'<span class="media-more">'.esc($caption['more'])
-            .'<a class="link-u" href="'.esc(url($caption['link'])).'">'.esc($caption['link_text']).'</a>.</span>'
+            .($title !== '' ? '<span class="media-title">'.esc($title).'</span>' : '')
+            .($text !== '' ? '<span class="media-text">'.esc($text).'</span>' : '')
             .'</figcaption>';
     }
 
     public function item(array $item, string $fallbackAlt, string $priority = 'auto', bool $brandCaption = false): string
     {
-        $alt = esc($item['title'] ?: ($brandCaption ? self::VIDEO_CAPTION['title'] : $fallbackAlt));
+        $alt = esc($item['title'] ?: $fallbackAlt);
         $dims = ($item['width'] && $item['height'])
             ? ' width="'.(int) $item['width'].'" height="'.(int) $item['height'].'"'
             : '';
 
         // Eager: gambar di baris geser yang di luar layar tidak boleh menunggu lazy-load (Safari/iOS sering tidak memuatnya).
+        // Tanpa judul/subjudul dari admin tidak ada teks di atas media (jadi juga tanpa gradasi).
+        $brandCaption = $brandCaption && ($item['title'] || $item['subtitle']);
         $classes = 'media-item'.(self::isVideoItem($item) ? ' is-video' : '').($brandCaption ? ' has-overlay' : '');
         $html = '<figure class="'.$classes.'">';
         $html .= MediaFiles::isVideo((string) $item['media'])

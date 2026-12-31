@@ -1,7 +1,7 @@
 {{-- Lookbook (dulu lookbook.php): foto per tahun, terbaru dulu. Variabel: $yearGroups (FetchLookbookYearGroups). --}}
 @extends('layouts.app', ['layout' => [
     'title'        => 'Lookbook',
-    'description'  => Brand::NAME . ' lookbook — ' . Brand::TAGLINE,
+    'description'  => Brand::NAME . ' lookbook',
     'bodyClass'    => 'page-lookbook',
     'searchAction' => url('shop'),
 ]])

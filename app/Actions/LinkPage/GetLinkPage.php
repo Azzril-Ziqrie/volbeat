@@ -21,7 +21,7 @@ final readonly class GetLinkPage
         $defaults = [
             'enabled' => true,
             'title' => Brand::NAME,
-            'bio' => Brand::TAGLINE,
+            'bio' => '',
             'background' => 'video',
             'preset' => 'ink',
             'color' => '#111111',

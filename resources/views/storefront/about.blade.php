@@ -1,7 +1,7 @@
 {{-- About (dulu about.php). Baris pertama Brand::aboutCopy() = judul; sisanya paragraf. --}}
 @extends('layouts.app', ['layout' => [
     'title'        => 'About',
-    'description'  => $copy[0] ?? (Brand::NAME . ' — ' . Brand::TAGLINE),
+    'description'  => 'About ' . Brand::NAME,
     'css'          => ['assets/css/pages.css'],
     'bodyClass'    => 'page-about',
     'searchAction' => url('shop'),
@@ -12,7 +12,6 @@
     <article class="doc-body">
       <header class="doc-head reveal">
         <p class="doc-eyebrow">About</p>
-        <p class="doc-est">Est. {{ Brand::EST }}</p>
         <h1 class="doc-title">{{ $headline }}</h1>
       </header>
 

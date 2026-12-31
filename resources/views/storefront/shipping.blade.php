@@ -27,14 +27,14 @@
         <p class="doc-text">Your country may charge tax or import duty on arrival. Read more in the <a href="{{ url('faq') }}">FAQ</a>.</p>
 
         <h3 class="doc-label">Dispatch</h3>
-        <p class="doc-text">We pack and send your order from Yogyakarta within 1–2 working days after your payment clears.</p>
+        <p class="doc-text">We pack and send your order within 1–2 working days after your payment clears.</p>
       </section>
 
       <section class="doc-group reveal">
         <h2 class="doc-eyebrow">Returns &amp; Exchanges</h2>
 
         <h3 class="doc-label">All sales are final</h3>
-        <p class="doc-text">We sell vintage, so we can’t take returns for a change of mind or a size that doesn’t fit. Check the size guide on each product page before you order.</p>
+        <p class="doc-text">We can’t take returns for a change of mind or a size that doesn’t fit. Check the size guide on each product page before you order.</p>
 
         <h3 class="doc-label">Defective or wrong item</h3>
         <p class="doc-text">If your order arrives damaged, or we sent the wrong item, contact us within 3 days of delivery. Send photos of the item and your order number, and we’ll sort it out with you.</p>
