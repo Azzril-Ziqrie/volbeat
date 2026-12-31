@@ -1,7 +1,7 @@
 {{-- Size Guide: halaman sendiri. Data tabel dari SizeGuideController::TABLES. --}}
 @extends('layouts.app', ['layout' => [
     'title'        => 'Size Guide',
-    'description'  => 'Find your ' . Brand::NAME . ' size: how to measure your feet and EU 37–44 conversion table (US / CM).',
+    'description'  => 'Find your ' . Brand::NAME . ' size: how to measure your feet and EU 37–45 conversion table (US / UK / CM).',
     'css'          => ['assets/css/pages.css'],
     'bodyClass'    => 'page-size-guide',
     'searchAction' => url('shop'),
@@ -56,8 +56,8 @@
       </section>
 
       @foreach ($tables as $name => $rows)
-      <section class="doc-group reveal" aria-labelledby="sg-{{ strtolower($name) }}">
-        <h2 class="doc-eyebrow" id="sg-{{ strtolower($name) }}">{{ $name }}</h2>
+      <section class="doc-group reveal" aria-labelledby="sg-{{ Str::slug($name) }}">
+        <h2 class="doc-eyebrow" id="sg-{{ Str::slug($name) }}">{{ $name }}</h2>
         <div class="size-table" role="region" aria-label="{{ $name }} size chart" tabindex="0">
           <table>
             <tbody>
