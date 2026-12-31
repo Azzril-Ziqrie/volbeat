@@ -9,24 +9,35 @@
 
 @section('content')
   <main class="page-main">
-    <article class="doc-body doc-body--wide">
-      <header class="doc-head reveal">
-        <p class="doc-eyebrow">Size</p>
-        <h1 class="doc-title">Size Guide</h1>
+    <article class="sg">
+      <header class="sg-head reveal">
+        <h1 class="sg-title">Size Guide</h1>
       </header>
 
-      <section class="doc-group reveal" aria-labelledby="sg-measure">
-        <h2 class="doc-eyebrow" id="sg-measure">How to measure</h2>
-        <div class="measure">
-          <div class="measure__steps">
-            <ol class="doc-steps">
+      @foreach ($tables as $name => $rows)
+      <section class="reveal" aria-label="{{ $name }} size chart">
+        <table class="sg-table">
+          <thead>
+            <tr>@foreach (array_keys($rows) as $label)<th scope="col">{{ $label }}</th>@endforeach</tr>
+          </thead>
+          <tbody>
+            @foreach (array_keys(reset($rows)) as $i)
+            <tr>@foreach ($rows as $values)<td>{{ $values[$i] }}</td>@endforeach</tr>
+            @endforeach
+          </tbody>
+        </table>
+      </section>
+      @endforeach
+
+      <section class="sg-block reveal" aria-labelledby="sg-measure">
+        <h2 class="sg-label" id="sg-measure">How to measure</h2>
+        <ol class="sg-steps">
           <li>Wear the socks you normally wear with your shoes.</li>
           <li>Stand upright on a flat surface with your heel against a wall.</li>
           <li>Measure from the back of your heel to the tip of your longest toe.</li>
           <li>Measure both feet and use the longer one as your size.</li>
-            </ol>
-          </div>
-          <figure class="measure__fig">
+        </ol>
+        <figure class="sg-fig">
             <svg viewBox="0 0 520 310" role="img" aria-labelledby="footTitle footDesc" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <title id="footTitle">How to measure your foot</title>
               <desc id="footDesc">A foot seen from the side. Dashed lines mark the back of the heel and the tip of the longest toe, and an arrow between them shows the foot length.</desc>
@@ -46,34 +57,14 @@
                 <text x="270" y="288">FOOT LENGTH (CM)</text>
               </g>
             </svg>
-          </figure>
-        </div>
+        </figure>
       </section>
 
-      <section class="doc-group reveal" aria-labelledby="sg-between">
-        <h2 class="doc-eyebrow" id="sg-between">In between sizes?</h2>
-        <p class="doc-text">For a snug fit, go one size down. For a roomier fit, go one size up.</p>
+      <section class="sg-block reveal" aria-labelledby="sg-between">
+        <h2 class="sg-label" id="sg-between">In between sizes?</h2>
+        <p>For a snug fit, go one size down. For a roomier fit, go one size up.</p>
+        <p>The chart applies to both Girl and Men. Sizes are a general guide and can vary slightly by style. Still unsure? <a href="{{ url('contact') }}">Contact us</a> and we’ll help you pick.</p>
       </section>
-
-      @foreach ($tables as $name => $rows)
-      <section class="doc-group reveal" aria-labelledby="sg-{{ Str::slug($name) }}">
-        <h2 class="doc-eyebrow" id="sg-{{ Str::slug($name) }}">{{ $name }}</h2>
-        <div class="size-table" role="region" aria-label="{{ $name }} size chart" tabindex="0">
-          <table>
-            <tbody>
-              @foreach ($rows as $label => $values)
-              <tr>
-                <th scope="row">{{ $label }}</th>
-                @foreach ($values as $v)<td>{{ $v }}</td>@endforeach
-              </tr>
-              @endforeach
-            </tbody>
-          </table>
-        </div>
-      </section>
-      @endforeach
-
-      <p class="doc-text reveal">The chart applies to both Girl and Men. Sizes are a general guide and can vary slightly by style. Still unsure? <a href="{{ url('contact') }}">Contact us</a> and we’ll help you pick.</p>
     </article>
   </main>
 @endsection
